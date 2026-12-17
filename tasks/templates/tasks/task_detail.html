@@ -1,0 +1,18 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}{{ task.title }}{% endblock %}
+
+{% block content %}
+  <h1>{{ task.title }}</h1>
+  <dl>
+    <dt>Task number</dt><dd>{{ task.pk }}</dd>
+    <dt>Status</dt><dd>{% include "tasks/_status.html" %}</dd>
+    <dt>Created</dt><dd>{{ task.created_at|date:"j M Y, g:i A" }}</dd>
+    <dt>Description</dt><dd>{% if task.description %}{{ task.description|linebreaksbr }}{% else %}No description{% endif %}</dd>
+  </dl>
+  <p class="actions">
+    <a class="button" href="{% url 'tasks:update' task.pk %}">Edit</a>
+    <a href="{% url 'tasks:delete' task.pk %}">Delete</a>
+    <a href="{% url 'tasks:list' %}">Back to all tasks</a>
+  </p>
+{% endblock %}

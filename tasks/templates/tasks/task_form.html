@@ -1,0 +1,22 @@
+{% extends "tasks/base.html" %}
+
+{% block title %}{% if task_pk %}Edit task{% else %}Add task{% endif %}{% endblock %}
+
+{% block content %}
+  <h1>{% if task_pk %}Edit task{% else %}Add task{% endif %}</h1>
+  <form method="post">
+    {% csrf_token %}
+    {{ form.non_field_errors }}
+    {% for field in form %}
+      <div class="field">
+        {{ field.label_tag }}
+        {{ field }}
+        {{ field.errors }}
+      </div>
+    {% endfor %}
+    <p class="actions">
+      <button class="button" type="submit">Save</button>
+      <a href="{% if task_pk %}{% url 'tasks:detail' task_pk %}{% else %}{% url 'tasks:list' %}{% endif %}">Cancel</a>
+    </p>
+  </form>
+{% endblock %}
